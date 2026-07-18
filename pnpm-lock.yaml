@@ -54,6 +54,9 @@ importers:
       concurrently:
         specifier: latest
         version: 10.0.3
+      esbuild:
+        specifier: latest
+        version: 0.28.1
       prettier:
         specifier: ^3.9.5
         version: 3.9.5

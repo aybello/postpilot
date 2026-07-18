@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n API,WEB -c green,cyan \"node --watch --import tsx server/index.ts\" \"vite --host 0.0.0.0\"",
-    "build": "tsc --noEmit && vite build",
-    "start": "NODE_ENV=production node --import tsx server/index.ts",
+    "build": "tsc --noEmit && vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outfile=dist/index.js",
+    "start": "NODE_ENV=production node dist/index.js",
     "test": "vitest run",
     "check": "tsc --noEmit",
     "format": "prettier --write ."
@@ -29,6 +29,7 @@
     "@types/react-dom": "latest",
     "@vitejs/plugin-react": "latest",
     "concurrently": "latest",
+    "esbuild": "latest",
     "prettier": "^3.9.5",
     "tsx": "latest",
     "typescript": "latest",
