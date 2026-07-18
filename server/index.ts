@@ -134,8 +134,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 app.use("/generated", express.static(path.join(root, "public/generated")));
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(root, "dist")));
-  app.use((_req, res) => res.sendFile(path.join(root, "dist/index.html")));
+  const clientDist = path.join(root, "dist/public");
+  app.use(express.static(clientDist));
+  app.use((_req, res) => res.sendFile(path.join(clientDist, "index.html")));
 }
 
 app.listen(port, () =>
